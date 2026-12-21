@@ -31,11 +31,20 @@ export interface Piece {
   note?: string;
 }
 
+/** The small picture in the middle of a place's ink stamp. */
+export type StampMark = 'mountains' | 'gate' | 'city' | 'coast' | 'forest' | 'desert';
+
+/** One spread of the passport book. Any spot counts: a park, a city, a roadside. */
 export interface TravelEntry {
   id: string;
   destination: string;
-  country: string;
-  year: number;
+  /** Country, or state for places in the US; printed along the foot of the stamp. */
+  region: string;
+  /** As written on the stamp, e.g. "February 2022". */
+  when: string;
+  /** Latitude and longitude. */
+  at: [number, number];
+  mark: StampMark;
   coverImage: string;
   excerpt: string;
   body: string;

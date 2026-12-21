@@ -39,11 +39,15 @@ blender -b -P blender/objects.py -- compass # just one
 
 Images land in `public/media/desk/`. If an object's size changes, copy its new size from `public/media/desk/sizes.json` into `src/data/desk.ts`.
 
+## Adding a place to the passport book
+
+Add an entry to `src/data/travel.ts`: any spot works, not only parks. Its index line, page numbers and ink stamp are made from the entry. `mark` picks the drawing in the stamp: `mountains`, `gate`, `city`, `coast`, `forest` or `desert`.
+
 ## Structure
 
 - `src/pages/` — one route per hobby (Photography, Writing, Travel, Cooking, Guitar, Home)
 - `src/data/` — content lives here, not in components (poems, recipes, travel logs, photo albums, the desk layout)
-- `src/components/` — shared UI (Cover, Spread, Thing, UsMap, Nav, VideoModal)
+- `src/components/` — shared UI (Cover, Spread, InkStamp, Thing, UsMap, Nav, VideoModal)
 - `blender/` — the script and fonts that render the objects
 
 ## Status

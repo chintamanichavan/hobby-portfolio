@@ -8,12 +8,14 @@ interface Props {
   head?: ReactNode;
   /** Route of the section this page belongs to, e.g. "/writing". */
   section?: string;
-  left: ReactNode;
-  right: ReactNode;
+  left?: ReactNode;
+  right?: ReactNode;
+  /** Laid across the full width, in place of the two columns. */
+  children?: ReactNode;
 }
 
 /** An open page: a title with its object, then two loose columns on bare ground. */
-export default function Spread({ head, section, left, right }: Props) {
+export default function Spread({ head, section, left, right, children }: Props) {
   const about = sections.find((s) => s.to === section);
   const number = about ? sections.indexOf(about) + 1 : 0;
 
@@ -30,10 +32,12 @@ export default function Spread({ head, section, left, right }: Props) {
           )}
         </header>
       )}
-      <div className={styles.columns}>
-        <section>{left}</section>
-        <section>{right}</section>
-      </div>
+      {children ?? (
+        <div className={styles.columns}>
+          <section>{left}</section>
+          <section>{right}</section>
+        </div>
+      )}
     </main>
   );
 }

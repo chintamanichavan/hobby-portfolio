@@ -1,11 +1,14 @@
 import type { TravelEntry } from '../types';
 
+/** The passport book, one spread per place, in page order. Add a place here and its stamp draws itself. */
 export const travelEntries: TravelEntry[] = [
   {
     id: '1',
     destination: 'Reykjavik',
-    country: 'Iceland',
-    year: 2022,
+    region: 'Iceland',
+    when: 'February 2022',
+    at: [64.15, -21.94],
+    mark: 'mountains',
     coverImage: 'https://images.unsplash.com/photo-1504893524553-b855bce32c67?w=1200',
     excerpt: 'A city where the sky does most of the talking.',
     tags: ['solo', 'winter', 'northern lights'],
@@ -22,8 +25,10 @@ I'd go back in a heartbeat. I'd go back in February.`,
   {
     id: '2',
     destination: 'Kyoto',
-    country: 'Japan',
-    year: 2023,
+    region: 'Japan',
+    when: 'Autumn 2023',
+    at: [35.01, 135.77],
+    mark: 'gate',
     coverImage: 'https://images.unsplash.com/photo-1545569341-9eb8b30979d9?w=1200',
     excerpt: "The past is not behind you here. It\u2019s beside you.",
     tags: ['culture', 'temples', 'autumn'],
@@ -40,8 +45,10 @@ Autumn was everywhere. Maples in full colour. Ginkgo trees dropping yellow fans 
   {
     id: '3',
     destination: 'Lisbon',
-    country: 'Portugal',
-    year: 2021,
+    region: 'Portugal',
+    when: 'Summer 2021',
+    at: [38.72, -9.14],
+    mark: 'city',
     coverImage: 'https://images.unsplash.com/photo-1555881400-74d7acaacd8b?w=1200',
     excerpt: 'A city that knows how to miss things gracefully.',
     tags: ['solo', 'food', 'music', 'summer'],

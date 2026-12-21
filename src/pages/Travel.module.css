@@ -1,152 +1,191 @@
-/* A pile of postcards on the left page; the chosen one's letter on the right. */
+/* A passport book lying open: smoke blue cloth, an index, then a spread per place. */
 
 .eyebrow  { composes: kicker from "../styles/journal.module.css"; }
 .title    { composes: title from "../styles/journal.module.css"; }
 .subtitle { composes: lede from "../styles/journal.module.css"; }
+.label    { composes: tiny from "../styles/journal.module.css"; }
+.turn     { composes: turn from "../styles/journal.module.css"; }
 
-/* ── Postcards ── */
+/* ── The book ── */
 
-.entries {
+.book {
+  --cloth: #75899a;
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: clamp(8px, 1vw, 13px);
+  border-radius: 14px;
+  background: var(--cloth);
+  box-shadow: 0 2px 4px rgba(43, 33, 24, 0.25), 0 40px 60px -34px rgba(43, 33, 24, 0.6);
+  scroll-margin-top: 80px;
+}
+
+.pages {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  min-height: 620px;
+  border-radius: 7px;
+  overflow: hidden;
+  animation: settle 0.45s ease-out;
+}
+
+@keyframes settle {
+  from { opacity: 0.2; }
+}
+
+.page {
+  position: relative;
+  min-width: 0;
+  background-color: var(--card);
+  padding: clamp(24px, 3.6vw, 50px) clamp(20px, 3.6vw, 50px) 64px;
+}
+
+/* The pages dip into the fold. */
+.page:first-child { background-image: linear-gradient(270deg, rgba(43, 33, 24, 0.16), transparent 9%); }
+.page:last-child  { background-image: linear-gradient(90deg, rgba(43, 33, 24, 0.12), transparent 9%); }
+
+.folio {
+  position: absolute;
+  bottom: 22px;
+  font: 400 0.85rem var(--display);
+  color: var(--ink-soft);
+}
+
+.page:first-child .folio { left: clamp(20px, 3.6vw, 50px); }
+.page:last-child .folio  { right: clamp(20px, 3.6vw, 50px); }
+
+.turns {
+  display: flex;
+  justify-content: space-between;
+  max-width: 1120px;
+  margin: 18px auto 0;
+}
+
+/* ── Index ── */
+
+.endpaper {
   display: flex;
   flex-direction: column;
-  gap: clamp(22px, 2.6vw, 34px);
+  align-items: center;
+  justify-content: center;
+  gap: 28px;
+  background-color: var(--cloth);
+  color: var(--card);
+  text-align: center;
 }
 
-.card {
+.plate {
+  padding: clamp(28px, 4vw, 52px) clamp(24px, 4vw, 56px);
+  border: 1.5px solid currentColor;
+  border-radius: 6px;
+}
+
+.plateTitle { font: 400 clamp(2.2rem, 4.4vw, 3.6rem) / 1 var(--display); }
+.plateNote  { margin-top: 12px; font: italic 400 1.1rem var(--display); }
+.tally      { font: 400 1.15rem var(--hand); }
+
+.index { margin-top: 14px; list-style: none; }
+
+.index li { border-bottom: 1px solid var(--line); }
+
+.row,
+.empty {
   display: grid;
-  grid-template-columns: 1.1fr 1fr;
-  width: min(100%, 520px);
-  background: var(--card);
-  box-shadow: 0 1px 2px rgba(43, 33, 24, 0.2), 0 18px 30px -18px rgba(43, 33, 24, 0.5);
-  text-align: left;
-  transition: transform 0.3s, box-shadow 0.3s;
-}
-
-/* Dropped on the page one after another, left then right. */
-.card:nth-child(odd)  { transform: rotate(-1.4deg); }
-.card:nth-child(even) { transform: rotate(1.2deg); align-self: flex-end; }
-
-.card:hover,
-.card:focus-visible,
-.cardActive:nth-child(n) {
-  transform: rotate(0) translateY(-3px);
-  box-shadow: 0 2px 4px rgba(43, 33, 24, 0.2), 0 28px 40px -22px rgba(43, 33, 24, 0.65);
-}
-
-.cardImage { padding: 10px; }
-
-.cardImage img {
+  grid-template-columns: 84px 1fr auto;
+  align-items: center;
+  gap: 18px;
   width: 100%;
-  aspect-ratio: 4 / 3;
+  padding: 12px 0;
+  text-align: left;
+}
+
+.rowName {
+  display: block;
+  font: italic 400 1.6rem/1.15 var(--display);
+}
+
+.row:hover .rowName { color: var(--rust); }
+
+.rowRegion { font-size: 0.95rem; color: var(--ink-soft); }
+.rowPage   { font: 400 0.9rem var(--display); color: var(--ink-soft); }
+
+.smallStamp { width: 84px; }
+.fine { display: none; }
+
+.index .empty { border-bottom: none; font: 400 1.1rem var(--hand); color: var(--ink-soft); }
+
+.emptyStamp {
+  width: 76px;
+  height: 76px;
+  margin: 4px;
+  border: 1.5px dashed var(--line);
+  border-radius: 50%;
+}
+
+/* ── A place ── */
+
+.placeName {
+  font: italic 400 clamp(2.4rem, 4.4vw, 3.8rem) / 1 var(--display);
+  letter-spacing: -0.02em;
+  overflow-wrap: break-word;
+}
+
+.photo { margin-top: 22px; }
+
+.photo img {
+  width: 100%;
+  aspect-ratio: 3 / 2;
   object-fit: cover;
 }
 
-/* The address side. */
-.cardContent {
-  display: flex;
-  flex-direction: column;
-  padding: 12px 14px 12px 16px;
-  border-left: 1.5px solid var(--line);
+.facts { margin-top: 18px; }
+
+.facts div {
+  display: grid;
+  grid-template-columns: 7.5rem 1fr;
+  align-items: baseline;
+  padding: 5px 0;
+  border-bottom: 1px solid var(--line);
 }
 
-.postage {
-  display: flex;
-  justify-content: flex-end;
-  align-items: flex-start;
-}
+.facts dt { font-size: 0.9rem; color: var(--ink-soft); }
+.facts dd { font: 400 1.12rem/1.4 var(--hand); }
 
-.postmark {
+.stampSpace {
   display: grid;
   place-items: center;
-  width: 62px;
-  height: 62px;
-  margin: 8px -12px 0 0;
-  border: 1.5px solid var(--ink-soft);
-  border-radius: 50%;
-  transform: rotate(-14deg);
-  font: 700 0.5rem/1.4 var(--body);
-  letter-spacing: 0.1em;
-  text-align: center;
-  text-transform: uppercase;
-  color: var(--ink-soft);
-  opacity: 0.75;
+  margin-top: 26px;
+  padding: 14px;
+  border: 1.5px dashed var(--line);
+  border-radius: 6px;
 }
 
-/* Dotted border in the card colour gives the stamp its perforated edge. */
-.stamp {
-  display: grid;
-  place-items: end center;
-  width: 48px;
-  height: 60px;
-  padding-bottom: 4px;
-  border: 4px dotted var(--card);
-  background: var(--forest);
-  font: 400 0.9rem var(--hand);
-  color: var(--card);
-}
+.bigStamp { width: min(100%, 230px); animation: press 0.35s 0.25s ease-in both; }
 
-.card:nth-child(3n + 2) .stamp { background: var(--rust); }
-.card:nth-child(3n)     .stamp { background: var(--sky); }
-
-.cardTitle { font: italic 400 clamp(1.5rem, 2.3vw, 2rem) / 1 var(--display); }
-
-.readMore {
-  margin-top: auto;
-  padding-top: 10px;
-  font: 400 1.02rem var(--hand);
-  color: var(--rust);
-}
-
-/* ── The letter ── */
-
-.letter { animation: ease-in 0.6s ease-out; }
-
-@keyframes ease-in {
-  from { opacity: 0; transform: translateY(10px); }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .letter { animation: none; }
-}
-
-.articleTitle {
-  margin-top: 4px;
-  font: italic 400 clamp(2.4rem, 4.6vw, 4rem) / 1 var(--display);
-  letter-spacing: -0.02em;
+@keyframes press {
+  from { opacity: 0; transform: scale(1.25); }
 }
 
 .excerpt {
-  margin-top: 14px;
+  margin-top: 12px;
   font: 400 1.35rem/1.45 var(--hand);
   color: var(--ink-soft);
 }
-
-.tags {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 2px 14px;
-  margin-top: 10px;
-}
-
-.tag { composes: tag from "../styles/journal.module.css"; }
 
 .prose {
   display: flex;
   flex-direction: column;
   gap: 1.1em;
-  margin-top: clamp(20px, 3vw, 34px);
-  font-size: 1.06rem;
+  margin-top: 22px;
   line-height: 1.75;
 }
 
-.prose p:first-child::first-letter {
-  float: left;
-  padding: 0.08em 0.12em 0 0;
-  font: 400 3.4em/0.8 var(--display);
-  color: var(--rust);
+@media (prefers-reduced-motion: reduce) {
+  .pages, .bigStamp { animation: none; }
 }
 
-@media (max-width: 460px) {
-  .card { grid-template-columns: 1fr; }
-  .cardContent { border-left: none; border-top: 1.5px solid var(--line); }
+@media (max-width: 760px) {
+  .pages { grid-template-columns: 1fr; min-height: 0; }
+  .page:first-child, .page:last-child { background-image: none; }
+  .page + .page { border-top: 1px solid var(--line); }
+  .endpaper { padding-block: 40px; }
 }

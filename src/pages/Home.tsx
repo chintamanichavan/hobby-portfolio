@@ -17,7 +17,7 @@ const INSIDE: Record<string, string> = {
   '/photography': `${photos.length} prints from ${albums.length} places`,
   '/painting':    `${paintings.length} paintings on the wall`,
   '/writing':     writingCount(),
-  '/travel':      `${travelEntries.length} postcards`,
+  '/travel':      `${plural(travelEntries.length, 'stamp')} in the passport book`,
   '/guitar':      `${guitarEntries.length} entries in the practice log`,
   '/cooking':     `${cookingEntries.length} recipe cards`,
 };
