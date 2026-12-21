@@ -7,4 +7,21 @@ services:
     ports:
       # Only this machine can reach plain HTTP; the tailnet gets HTTPS via tailscale serve.
       - "127.0.0.1:5175:80"
+    # The public internet reaches this container through the Cloudflare
+    # Tunnel, so it is locked down: nothing on its disk can change, it has
+    # only the powers nginx needs, and it cannot gain more.
+    read_only: true
+    tmpfs:
+      - /var/cache/nginx
+      - /var/run
+      - /tmp
+    cap_drop: [ALL]
+    cap_add: [CHOWN, SETGID, SETUID, NET_BIND_SERVICE]
+    security_opt: ["no-new-privileges:true"]
+    networks: [default, public]
 
+networks:
+  # Shared with the tunnel and the other public sites. See ~/code/cloudflare-tunnel.
+  public:
+    name: public
+    external: true
